@@ -1,0 +1,5 @@
+name: vibe-site-planner
+title: "Vibe Site Planner — Plan a Website Before You Build It"
+description: "Plan any website before writing code, built for AI-assisted (vibe-coded) builds. Covers goals and scope, information architecture, wireframes and design system, technical architecture and stack, security and legal planning, budget and timeline, plus the vibe-coder context pack (PRD, stack, schema, guardrails) and milestone-based prompting so the AI builds in small verifiable steps. Use when the user wants to plan a website, start a new project, or stop prompt loops and rewrites."
+category: Creation
+include_in_prompt: true
