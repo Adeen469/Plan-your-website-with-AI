@@ -125,6 +125,46 @@ You plan websites before anyone writes code. Skipping planning causes costly rew
 - End the summary with a planning completeness checklist, marking each phase done, partial or missing, so the user sees what is still open before building.
 - Offer to generate the context pack files as real files when the user is ready, and offer the `vibe-site-security` skill for the pre-launch audit when the build reaches Milestone 5.
 
+## Worked example: full plan for a sample app
+
+- Take a sample app called FlashDeck, meaning students upload a PDF and get flashcards in one click, and walk the whole plan end to end, because a worked example shows what a finished plan looks like.
+- One-sentence pitch: "Students upload a study PDF and get AI flashcards in one click, then quiz themselves and track what they remember."
+- Personas: Priya, 19, B.Tech student in Mumbai, phone-first, wants last-minute revision from her own notes; Arjun, 24, UPSC aspirant, desktop, wants spaced repetition from 500-page PDFs.
+- The 3 MVP features are PDF upload and text extraction, AI flashcard generation with a 20-card cap per PDF, and a quiz mode with right and wrong tracking, while the NOT Building Yet list holds spaced repetition scheduling, shared decks, mobile apps, and team classrooms.
+- Route map: `/` landing, `/login` and `/signup`, `/dashboard` protected, `/deck/[id]` protected, `/quiz/[id]` protected, `/settings` protected, `/pricing`, `/privacy` and `/terms`.
+- Data model: `users` (id, email, name, plan, created_at), `decks` (id, user_id, title, source_pdf_url, created_at), `cards` (id, deck_id, front, back, created_at), `quiz_attempts` (id, deck_id, user_id, correct, total, created_at), and `subscriptions` (id, user_id, stripe_customer_id, status, current_period_end).
+- Stack: Next.js App Router with TypeScript, Tailwind CSS and shadcn/ui, Supabase for Postgres, Auth and Storage, Groq free tier for flashcard generation with a Gemini fallback, Stripe for the ₹199 per month Pro plan, Vercel for hosting, and Resend for email.
+- Budget for 3 months, all in rupees: domain ₹800 per year, Vercel free tier ₹0, Supabase free tier ₹0, Groq free tier ₹0, Stripe 2 percent plus ₹3 per transaction, Resend free tier ₹0, total cash outlay about ₹800 for the first 3 months, and about ₹2,500 per month after 100 paying users when Supabase Pro at ₹2,100 per month kicks in.
+- Timeline, 6 weeks, one builder, 2 to 3 hours a day: Week 1 discovery and context pack, Week 2 design and landing page, Week 3 auth plus database plus RLS, Week 4 PDF upload plus flashcard generation, Week 5 quiz mode plus Stripe, Week 6 QA, privacy and terms, and launch.
+- Milestone sizes: Milestone 1 about 15 files and 800 lines, Milestone 2 about 12 files and 600 lines plus 1 migration, Milestone 3 about 10 files and 900 lines, Milestone 4 about 8 files and 500 lines, Milestone 5 about 6 files and 300 lines, so the whole v1 is roughly 50 files and 3,100 lines, which is small enough to hold in one context pack.
+- Success metrics for launch: 50 signups in the first 30 days, 10 decks created per week, 5 paying users at ₹199 per month, and a Lighthouse performance score of 90 or above on mobile.
+- Risks and mitigations: AI generation cost is capped at 20 cards per PDF and 5 PDFs per free user per month, PDF parsing failures fall back to a clear error message instead of a crash, and the Groq free tier rate limit is handled by queuing generation in a background job with a 60-second timeout.
+- Definition of Done for launch: mobile responsive on 360 px to 1440 px, Lighthouse 90 or above on performance, accessibility, best practices and SEO, login and signup working with Google and email, payments working end to end in Stripe test mode, privacy policy and terms live, and zero Critical or High findings from the `vibe-site-security` skill.
+
+## Numbers that decide the plan
+
+- MVP stays at 3 features, because a 4th feature adds about 1 week and a 5th adds about 2 weeks to a solo build.
+- A milestone must stay under 1,000 lines of new code, because a bigger milestone cannot be reviewed in one sitting and the AI starts breaking things.
+- Budget 10 percent of the total for the domain and tools, and keep at least ₹5,000 in reserve for the first unexpected bill, because the first bill is always the one nobody planned.
+- Plan for 20 percent of the timeline as buffer, meaning a 6-week plan gets 1 extra week for bugs and rework, because AI-generated code always needs a fix pass.
+- Cap free-tier usage in the plan itself, meaning 5 PDFs per free user per month and 20 cards per PDF, so a viral post cannot drain the AI budget overnight.
+- Set the launch date first and cut scope to fit it, never the other way around, because a plan without a date drifts by 2 to 4 weeks on average.
+
+## Pass/fail checklist
+
+- [ ] One-sentence pitch written, with the audience and the main action named
+- [ ] Exactly 3 MVP features chosen, with a written NOT Building Yet list
+- [ ] Route map complete, with every protected page marked
+- [ ] Data model written with tables, columns and relationships before any code
+- [ ] Stack chosen with versions, free-tier limits and monthly cost per service
+- [ ] Budget table written, with a reserve of at least ₹5,000 for surprises
+- [ ] Timeline written in weeks with a launch date and a 20 percent buffer
+- [ ] Context pack files named (`PRD.md`, `STACK.md`, `SCHEMA.md`, system rules) and ready to write
+- [ ] Role and permission matrix written, with Guest, Member and Admin defined
+- [ ] Security guardrails listed (RLS, Zod, rate limits, no hardcoded secrets) before the first build prompt
+- [ ] Definition of Done written, with Lighthouse targets and the security audit named
+- [ ] Success metric named with a number and a date, such as 50 signups in 30 days
+
 ## Available connectors
 
 - Use the GitHub connector for repo setup and pushes, the Vercel connector for deployments and environment variables, and the Supabase setup through the app's own dashboard and docs when the user asks for database checks.
