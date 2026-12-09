@@ -9,8 +9,11 @@ A planning skill for building websites with AI coding tools (Cursor, Windsurf, L
 ├── README.md
 ├── LICENSE
 └── skills/
-    └── vibe-site-planner/
-        ├── SKILL.md      # The full skill: 6 planning phases + 6 vibe-coder steps
+    ├── vibe-site-planner/
+    │   ├── SKILL.md      # The full skill: 6 planning phases + 6 vibe-coder steps
+    │   └── skill.yaml    # Skill metadata (name, description, category)
+    └── mobile-app-build/
+        ├── SKILL.md      # React Native/Flutter: offline, push, store release
         └── skill.yaml    # Skill metadata (name, description, category)
 ```
 
@@ -34,6 +37,10 @@ A planning skill for building websites with AI coding tools (Cursor, Windsurf, L
 5. **Security guardrails** — RLS, server-side validation (Zod), rate limiting, no hardcoded secrets
 6. **Milestone execution** — skeleton, auth & DB, core feature, payments, polish — commit after each
 
+### Mobile app build
+
+The `mobile-app-build` skill plans and builds the mobile version of the website for Android and iOS from one codebase — React Native + Expo/EAS or Flutter, feature structure, offline support with local DB and sync, push notifications, secure token storage, MobSF scan on the release build, real-device testing, and store submission. Works for any platform, language, or framework, so a user planning a project in any stack gets the work done the best way.
+
 ## Install
 
 ### Claude Code / OpenCode / Antigravity
@@ -42,7 +49,7 @@ Copy the skill folder into your skills directory:
 
 ```bash
 # Example: OpenCode / Claude Code skills folder
-cp -r skills/vibe-site-planner ~/.config/opencode/skills/
+cp -r skills/vibe-site-planner skills/mobile-app-build ~/.config/opencode/skills/
 ```
 
 Or clone the whole repo and point your tool at it:
@@ -58,6 +65,10 @@ Ask your AI assistant to plan your website, for example:
 > Use the vibe-site-planner skill and plan my website: a tool for students to upload PDFs and generate flashcards in one click.
 
 The skill produces the full plan plus the context pack files (`PRD.md`, `STACK.md`, `SCHEMA.md`), then guides the build milestone by milestone. Never ask the AI to build the whole app in one prompt.
+
+Or plan the mobile app:
+
+> Use the mobile-app-build skill and plan my Android and iOS app from my website.
 
 ## Companion skill
 
